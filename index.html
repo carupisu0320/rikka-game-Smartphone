@@ -12,7 +12,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 /* ★ 更新するときは、ここの数字だけ変えます（css・jsの読み込みすべてに反映されます。ふつうは日付＋a,b,c…） */
-var RIKKA_V='20261117g';
+var RIKKA_V='20261117h';
 /* 並んだ順に、同期で読み込みます（document.write）。?v= は、ここで自動で付きます */
 function rkLoad(files){files.forEach(function(f){var u=f+'?v='+RIKKA_V;document.write(/\.css$/.test(f)?'<link rel="stylesheet" href="'+u+'">':'<script src="'+u+'"><\/script>');});}
 rkLoad(['css/style.css']);
@@ -96,7 +96,7 @@ data-text="signin_with" data-shape="rectangular" data-logo_alignment="left" data
 </div>
 
 <button class="tut-battle-btn" onclick="startTutorialBattle()">⚔ はじめての対局（実戦チュートリアル）</button>
-<button onclick="openTutorial()" class="lbtn" style="background:#1a1410;border:1.5px solid #5a4028;color:#c9a84c;margin-bottom:.6rem">📖 役の解説（チュートリアル）</button>
+<button onclick="openTutorial()" class="lbtn lbtn-sub">📖 役の解説と実戦練習</button>
 
 <button id="event-lobby-btn" onclick="openEventPanel()"></button>
 
@@ -137,7 +137,9 @@ style="background:#1a1410;color:#6a5830">🌐 オンライン</button>
 </div>
 
 </div>
-<div style="background:#141008;border:1px solid #3e2e1e;border-radius:8px;padding:.7rem .9rem;margin-bottom:.75rem">
+<details class="opt-fold">
+<summary>⚙ ルールの設定を変える<small>追加役・リーチ・ロン</small></summary>
+<div class="opt-body">
   <div style="font-size:.82rem;color:#8a7048;margin-bottom:.5rem;letter-spacing:.06em">追加役（オプション）</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:.35rem">
     <label style="display:flex;align-items:center;gap:.35rem;font-size:.83rem;color:#c8b898;cursor:pointer">
@@ -161,8 +163,14 @@ style="background:#1a1410;color:#6a5830">🌐 オンライン</button>
       <input type="checkbox" id="bot-opt-ロン" style="accent-color:#e0a020"> ロンあり
     </label>
   </div>
+  <p class="opt-help">追加役：ONにした役でも、上がれます（点数は、役の右に表示）。
+リーチ：あと1枚で上がれる状態で宣言すると、上がったとき＋1点（手牌は固定）。
+ロン：相手が捨てた牌で上がれます。</p>
 </div>
+</details>
+<div class="start-bar">
 <button class="lbtn lbtn-gold" onclick="startGame()">ゲームスタート</button>
+</div>
 
 </div>
 
@@ -403,7 +411,6 @@ onclick="createRoom()">🏠 プライベートルームを作る</button>
     <button onclick="closeTutorial()" class="tut-back">← 戻る</button>
     <div class="tut-title">📖 チュートリアル</div>
   </div>
-  <button class="tut-battle-btn" onclick="startTutorialBattle()">⚔ はじめての対局（実戦チュートリアル）</button>
   <div id="tut-chips" class="tut-chips"></div>
   <div id="tut-content" class="tut-content"></div>
   <div class="tut-nav">
@@ -878,7 +885,7 @@ onclick="createRoom()">🏠 プライベートルームを作る</button>
 </div>
 
 
-<script>rkLoad(['css/extra-1.css','js/boot-1.js','css/extra-2.css','js/boot-2.js']);</script>
+<script>rkLoad(['css/extra-1.css','js/boot-1.js','css/extra-2.css','css/extra-3.css','js/boot-2.js']);</script>
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 
 <script>rkLoad([
@@ -905,6 +912,7 @@ onclick="createRoom()">🏠 プライベートルームを作る</button>
   'js/21-dev-stats.js',
   'js/22-tutorial-battle.js',
   'js/23-role-practice.js',
+  'js/24-ui-clarity.js',
 ]);</script>
 
 </body>
