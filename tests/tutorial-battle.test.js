@@ -122,11 +122,12 @@ test('ごほうび：初回だけ花びらがもらえる。2回目はない。0
   run('tbGrantReward()'); assert.strictEqual(ev('__pet'), ev('TB_REWARD_PETALS'), '2回目にも、もらえます'); assert.strictEqual(ev('TB.reward'), 0);
   assert.ok(ev('TB_REWARD_PETALS') >= 0 && ev('TB_REWARD_PETALS') <= 100, 'ごほうびが多すぎます');
 });
-test('入口：ロビーとチュートリアル画面にボタンがある。読み込みは 03・09・10 より後ろ', () => {
+test('入口：ロビーにボタンがある。チュートリアル画面では、「基本の流れ」のレッスンに、同じボタンが出る（二重にしない）。読み込みは 03・09・10 より後ろ', () => {
   const html = read('index.html');
-  assert.ok((html.match(/onclick="startTutorialBattle\(\)"/g) || []).length >= 2);
   const lobby = html.slice(html.indexOf('id="lobby"'), html.indexOf('id="tutorial"')), tut = html.slice(html.indexOf('id="tutorial"'), html.indexOf('id="gacha"'));
-  assert.ok(lobby.includes('startTutorialBattle') && tut.includes('startTutorialBattle'));
+  assert.ok(lobby.includes('startTutorialBattle'), 'ロビーにボタンがありません');
+  assert.ok(!tut.includes('startTutorialBattle'), 'チュートリアル画面に、ボタンが二重にあります（レッスンの中に出します）');
+  assert.ok(/l\.id==='basics'\?'startTutorialBattle\(\)'/.test(read('js/23-role-practice.js')), '基本の流れのレッスンに、ボタンが出ません');
   const i = n => html.indexOf(`'js/${n}`); assert.ok(i('22-tutorial-battle') > i('21-dev-stats') && i('22-tutorial-battle') > i('10-sound-anim'));
 });
 test('開始：対局中（G がある）は始めない', () => {
