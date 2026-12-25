@@ -21,8 +21,9 @@ test('対局画面：手牌は、6枚が横に収まる幅（画面の幅から�
   for (const w of [320, 360, 390, 430]) { const tw = Math.min(56, (w - 1.8 * 16 - 24) / 6), need = tw * 6 + 4 * 5, avail = w - 1.8 * 16; assert.ok(need <= avail + 0.5, `幅${w}：${need} > ${avail}`); }
 });
 
-test('ロビー：ゲームスタートは、いつも下に見える（sticky）。追加役・リーチ・ロンの設定は、折りたたみの中で、部品はすべて残っている', () => {
-  assert.ok(/\.start-bar\{[^}]*position:sticky;bottom:0/.test(css));
+test('ロビー：ゲームスタートは、画面の下に固定（fixed）。追加役・リーチ・ロンの設定は、折りたたみの中で、部品はすべて残っている', () => {
+  assert.ok(/\.start-bar\{[^}]*position:fixed;left:0;right:0;bottom:0/.test(css), 'ゲームスタートが、画面の下に固定されていません');
+  assert.ok(/#lobby \.lobby-inner\{padding-bottom:calc\(5\.8rem/.test(css), '固定のバーに、内容がかくれない余白がありません');
   const bar = html.slice(html.indexOf('<div class="start-bar">'), html.indexOf('</div>', html.indexOf('<div class="start-bar">')));
   assert.ok(bar.includes('onclick="startGame()"'), 'ゲームスタートが、下のバーの中にありません');
   const fold = html.slice(html.indexOf('<details class="opt-fold">'), html.indexOf('</details>', html.indexOf('<details class="opt-fold">')));
@@ -91,4 +92,13 @@ test('ロビーに戻ったとき、「↕ 上下反転」の吹き出しが、�
   try { vm.runInContext('uiHideFlipPopup()', ctx); assert.strictEqual(popup.style.display, 'none'); } finally { ctx.document = DOC; }
   assert.ok(/wrap\('goLobby',uiHideFlipPopup\)/.test(read('js/24-ui-clarity.js')), 'goLobby に、つないでありません');
 });
+
+test('捨てるボタン：いつも表示。押せるのは、捨てる番で、牌を選んでいるときだけ（ほかのときは、うすく表示）', () => {
+  const src = read('js/03-game-assist.js');
+  assert.ok(src.includes("db.style.display='block';db.disabled=!(isDiscard&&hasSel);"), '捨てるボタンの出し方が、変わっています');
+  assert.ok(!/db\.style\.display=\(isDiscard&&hasSel\)/.test(src), '条件つきで、隠す処理が残っています');
+  assert.ok(/#hand-btns \.abtn:disabled\{opacity:\.35\}/.test(css), '押せないときの見た目がありません');
+  assert.ok(/<button id="btn-discard" class="abtn" onclick="doDiscard\(\)">/.test(html) && !/id="btn-discard"[^>]*display:none/.test(html), 'HTMLで、最初から隠れています');
+});
+
 test('読み込みでエラーが出ない', () => assert.deepStrictEqual(errors, []));
