@@ -147,7 +147,7 @@ const isMyTurn=G.turn===myOnlineIdx,isDiscard=isMyTurn&&G.tphase==='discard',has
 const optR = onlineMode ? (G?.optRoles ?? null) : getOptRoles('bot-opt-');
 const winRes = (isDiscard && has6) ? checkWin(p.hand, optR) : null;
 
-const db=document.getElementById('btn-discard');db.style.display=(isDiscard&&hasSel)?'block':'none';db.disabled=false;
+const db=document.getElementById('btn-discard');db.style.display='block';db.disabled=!(isDiscard&&hasSel);   // 捨てるボタンは、いつも表示。押せるのは、捨てる番で、牌を選んでいるときだけ
 
 document.getElementById('btn-win').disabled=!winRes;
 
