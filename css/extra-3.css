@@ -29,9 +29,12 @@
 
 /* ── ロビー：ゲームスタートは、画面の下に固定（スクロールしても、いつも同じ場所に見える） ── */
 .start-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:480px;margin:0 auto;box-sizing:border-box;
-  padding:.7rem 1.2rem calc(.7rem + env(safe-area-inset-bottom,0px));background:rgba(11,8,5,.95);border-top:1px solid #3a2810;
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.start-bar .lbtn{margin:0}
+  padding:1.4rem 1.2rem calc(.7rem + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(11,8,5,.92) 40%,rgba(11,8,5,0));   /* 四角い箱ではなく、下からすっと暗くなる（背景になじむ） */
+  pointer-events:none}                                                      /* バーの透けた部分は、下の内容を、そのまま触れる */
+.start-bar .lbtn{margin:0;pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+/* パソコン（広い画面）：暗い背景はなくして、ボタンだけを、浮かせる */
+@media (min-width:700px){.start-bar{background:none;padding-top:.6rem}}
 #lobby .lobby-inner{padding-bottom:calc(5.8rem + env(safe-area-inset-bottom,0px))}   /* いちばん下まで下げても、固定のバーに、内容がかくれない余白 */
 /* ── ロビー：追加役の設定を、折りたたむ ── */
 details.opt-fold{background:#141008;border:1px solid #3e2e1e;border-radius:8px;margin-bottom:.75rem}
